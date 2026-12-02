@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+const origin=(process.argv[2]||'').replace(/\/$/,'');
+const canonical=(process.argv[3]||origin).replace(/\/$/,'');
+if(!origin)throw new Error('Usage: node scripts/check-public.mjs <request-origin> [canonical-origin]');
+const headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'};
+const checks=[];const pass=value=>{checks.push(value);console.log('PASS '+value);};
+const response=await fetch(origin,{headers,redirect:'follow'});
+assert.equal(response.status,200);assert.ok(!/noindex|none/i.test(response.headers.get('x-robots-tag')||''));const html=await response.text();
+assert.ok(html.includes('Volcan Digital Solutions'));for(const id of ['home','about','services','portfolio','invitations','office','contact'])assert.ok(html.includes(`id="${id}"`));pass('Anonymous homepage returns 200 with all company sections');
+const robotsMeta=html.match(/<meta[^>]*name="robots"[^>]*>/i)?.[0];assert.ok(robotsMeta);assert.ok(!/noindex|nofollow/i.test(robotsMeta));
+const canonicalTag=html.match(/<link[^>]*rel="canonical"[^>]*>/i)?.[0];assert.ok(canonicalTag?.includes(canonical));assert.ok(!html.includes('http://localhost:3000'));pass('Index/follow metadata and canonical point to the public origin');
+const dataMatch=html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);assert.ok(dataMatch);const data=JSON.parse(dataMatch[1]);assert.ok(data['@graph'].some(x=>x['@type']==='Organization'&&x.url===canonical));pass('Organization and WebSite structured data are valid JSON with genuine company details');
+for(const route of ['robots.txt','sitemap.xml']){const r=await fetch(origin+'/'+route,{headers});assert.equal(r.status,200,route);const text=await r.text();assert.ok(text.includes(canonical),route);if(route==='robots.txt'){assert.ok(/Allow:\s*\//.test(text));assert.ok(!/^Disallow:\s*\/$/m.test(text));}}pass('Public robots.txt allows crawling and sitemap contains the real homepage');
+const urls=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(x=>x[1].replaceAll('&amp;','&')).filter(x=>x.startsWith('/assets/')||x.startsWith('/_next/static/'));
+for(const path of new Set(urls)){assert.equal((await fetch(origin+path,{headers})).status,200,path);}pass('Referenced images, stylesheets and client bundles load');
+const logo=Buffer.from(await(await fetch(origin+'/assets/brand/volcan-logo.png',{headers})).arrayBuffer());assert.equal(createHash('sha256').update(logo).digest('hex'),createHash('sha256').update(fs.readFileSync('public/assets/brand/volcan-logo.png')).digest('hex'));pass('Published original logo is unchanged');
+const range=await fetch(origin+'/assets/office/office-video.mp4',{headers:{...headers,Range:'bytes=0-199'}});assert.ok([200,206].includes(range.status));assert.ok(range.headers.get('content-type')?.includes('video/mp4'));const videoBytes=Buffer.from(await range.arrayBuffer());assert.equal(videoBytes.byteLength,range.status===206?200:fs.statSync('public/assets/office/office-video.mp4').size);pass(`Optimized office video is available (HTTP ${range.status}; full-file fallback is supported)`);
+const bad=await fetch(origin+'/api/inquiry',{method:'POST',headers:{...headers,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'QA',email:'invalid',service:'Website Development',description:'Invalid local test'})});assert.equal(bad.status,400);pass('Public inquiry endpoint validates input');
+if(html.includes('Online form delivery is not connected yet.')){const noDelivery=await fetch(origin+'/api/inquiry',{method:'POST',headers:{...headers,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({name:'Local validation',email:'qa@example.com',phone:'',service:'Website Development',description:'A validation test for the explicitly unconfigured form.',website:''})});assert.equal(noDelivery.status,503);pass('Unconfigured form honestly reports delivery unavailable');}
+fs.mkdirSync('.runtime',{recursive:true});fs.writeFileSync('.runtime/public-verification.json',JSON.stringify({origin,canonical,checks,browser:'Unavailable; no visual or device autoplay claims.'},null,2));

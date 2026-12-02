@@ -1,0 +1,260 @@
+{
+  "logo": {
+    "source": "D:\\al arab\\Volcan Digital Solutions Logo.png",
+    "sha256": "146d94c519c6ee95360c78f0b853ab6199ee150d145cf36562bfd219297b5210"
+  },
+  "project_images": {
+    "elite-bite": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\demo_video\\elite_bite\\english\\slides\\05_dashboard.png",
+    "elite-bite-billing": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\demo_video\\elite_bite\\english\\slides\\04_billing.png",
+    "pharmacy": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\clinic-pos-desktop\\artifacts\\verification\\dashboard.png",
+    "pharmacy-billing": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\clinic-pos-desktop\\artifacts\\verification\\billing.png",
+    "growth-network": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\ar-growth-network\\backups\\shared-theme-public-desktop.png",
+    "smart-khata": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\portfolio-site\\assets\\construction-dashboard.png",
+    "birthday": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\birthday-surprise-20261101\\.runtime\\live-ahsan-mobile.png"
+  },
+  "office": [
+    {
+      "file": "office-01.webp",
+      "source": "D:\\al arab\\Volcan_Digital_Solutions_Final.mp4",
+      "seconds": 4.2,
+      "sharpness": 143
+    },
+    {
+      "file": "office-02.webp",
+      "source": "D:\\al arab\\Volcan_Digital_Solutions_Final.mp4",
+      "seconds": 5.471,
+      "sharpness": 213.4
+    },
+    {
+      "file": "office-03.webp",
+      "source": "D:\\al arab\\Volcan_Digital_Solutions_Final.mp4",
+      "seconds": 9.4,
+      "sharpness": 211.3
+    },
+    {
+      "file": "office-04.webp",
+      "source": "D:\\al arab\\Volcan_Digital_Solutions_Final.mp4",
+      "seconds": 15.373,
+      "sharpness": 341.7
+    },
+    {
+      "file": "office-05.webp",
+      "source": "D:\\al arab\\Volcan_Digital_Solutions_Final.mp4",
+      "seconds": 19.086,
+      "sharpness": 331.9
+    },
+    {
+      "file": "office-06.webp",
+      "source": "D:\\al arab\\Volcan_Digital_Solutions_Final.mp4",
+      "seconds": 28.743,
+      "sharpness": 316.8
+    }
+  ],
+  "office_video": {
+    "source": "D:/al arab/Volcan_Digital_Solutions_Final.mp4",
+    "retained_segments_seconds": [
+      [
+        3,
+        10.5
+      ],
+      [
+        15,
+        30
+      ]
+    ],
+    "omitted": "Old address/contact title cards, promotional split-screen and audio",
+    "output": "public/assets/office/office-video.mp4"
+  },
+  "project_artwork": {
+    "solar-energy.webp": {
+      "type": "AI-generated illustrative solar-energy cover, not an app screenshot or company installation",
+      "tool_mode": "Built-in image_gen generation",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-f83d41d9-ffdb-4d9c-9b75-586dee489038.png",
+      "prompt_file": "ASSET-PROMPTS.md"
+    },
+    "jarvis-artwork.webp": {
+      "type": "Original existing Jarvis project artwork, not an application screenshot",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\Desktop\\Jarvis v2\\assets\\jarvis-logo.png",
+      "processing": "WebP encoding only; original composition and proportions preserved"
+    }
+  },
+  "office_location": {
+    "selected_by_owner": "Volcan Engineering, Bahawalpur",
+    "verified_on": "2026-11-08",
+    "official_source": "https://volcanengineering.com/contact",
+    "official_share_link": "https://share.google/BY2YU20GQlZrEc6Qn",
+    "embed_source": "Bahawalpur Office map link on the official contact page; original embed URL retained verbatim",
+    "google_feature_id": "0x393b9172b660ca63:0x3aac65ad43de84de",
+    "google_place_id": "ChIJY8pgtnKROzkR3oTeQ61lrDo",
+    "google_name": "Volcan Engineering Pvt ltd",
+    "google_address": "Office No F 07 08, Fatima Commercial Center, Rehman Garden, Bahawalpur",
+    "official_published_address": "Office No. 7-8, Fatima Commercial Center, Yazman Road, Bahawalpur",
+    "notes": "The Google listing belongs to the parent engineering company selected by the owner. Its label is preserved. The former approximate railway-station description has been replaced with the sourced listing address. No other contact details or company claims were imported."
+  },
+  "office_jpeg_delivery": {
+    "processing": "JPEG format conversion only, retaining the existing video-derived photographs, composition, dimensions and visible branding. Original WebP files retained as a fallback.",
+    "reason": "Owner reported a broken photo in the browser. Existing public WebPs returned valid matching bytes when checked; the transient failure was not reproduced. Fresh JPEG URLs and finite image fallback were added.",
+    "files": [
+      {
+        "file": "volcan-office-01-v2.jpg",
+        "source": "office-01.webp",
+        "dimensions": [
+          675,
+          1200
+        ],
+        "bytes": 85512
+      },
+      {
+        "file": "volcan-office-02-v2.jpg",
+        "source": "office-02.webp",
+        "dimensions": [
+          675,
+          1200
+        ],
+        "bytes": 101665
+      },
+      {
+        "file": "volcan-office-03-v2.jpg",
+        "source": "office-03.webp",
+        "dimensions": [
+          675,
+          1200
+        ],
+        "bytes": 98851
+      },
+      {
+        "file": "volcan-office-04-v2.jpg",
+        "source": "office-04.webp",
+        "dimensions": [
+          675,
+          1200
+        ],
+        "bytes": 103358
+      },
+      {
+        "file": "volcan-office-05-v2.jpg",
+        "source": "office-05.webp",
+        "dimensions": [
+          675,
+          1200
+        ],
+        "bytes": 112801
+      },
+      {
+        "file": "volcan-office-06-v2.jpg",
+        "source": "office-06.webp",
+        "dimensions": [
+          675,
+          1200
+        ],
+        "bytes": 89935
+      }
+    ]
+  },
+  "service_illustrations": [
+    {
+      "name": "app-development",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-ac20f125-c229-4d02-8e62-b5e32a51432a.png",
+      "workspace_original": "outputs\\generated-service-art\\app-development.png",
+      "image": "public/assets/services/app-development.jpg",
+      "backup": "public/assets/services/app-development.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "game-development",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-b8633798-d32f-424e-8c03-06abc4862ece.png",
+      "workspace_original": "outputs\\generated-service-art\\game-development.png",
+      "image": "public/assets/services/game-development.jpg",
+      "backup": "public/assets/services/game-development.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "website-development",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-d41f922f-5352-495c-9038-c419a298b068.png",
+      "workspace_original": "outputs\\generated-service-art\\website-development.png",
+      "image": "public/assets/services/website-development.jpg",
+      "backup": "public/assets/services/website-development.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "business-software",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-204f66cb-4977-4623-9d10-fa8e95e7a0f5.png",
+      "workspace_original": "outputs\\generated-service-art\\business-software.png",
+      "image": "public/assets/services/business-software.jpg",
+      "backup": "public/assets/services/business-software.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "pos-systems",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-6f394f36-1f03-4f7e-8792-31c3d846157c.png",
+      "workspace_original": "outputs\\generated-service-art\\pos-systems.png",
+      "image": "public/assets/services/pos-systems.jpg",
+      "backup": "public/assets/services/pos-systems.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "ai-automation",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-9b848db3-0a10-41f1-b77d-4ec4625082d0.png",
+      "workspace_original": "outputs\\generated-service-art\\ai-automation.png",
+      "image": "public/assets/services/ai-automation.jpg",
+      "backup": "public/assets/services/ai-automation.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "digital-invitations",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-8fe76022-23f3-4a38-b575-d765af637531.png",
+      "workspace_original": "outputs\\generated-service-art\\digital-invitations.png",
+      "image": "public/assets/services/digital-invitations.jpg",
+      "backup": "public/assets/services/digital-invitations.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    },
+    {
+      "name": "marketing-content",
+      "source": "C:\\Users\\FIREFLY LAPTOP'S\\.codex\\generated_images\\01a16e09-7154-7cb1-82d4-123f6e2a49a0\\exec-3eff9d2e-fe56-4b4f-9633-d721b4f6000d.png",
+      "workspace_original": "outputs\\generated-service-art\\marketing-content.png",
+      "image": "public/assets/services/marketing-content.jpg",
+      "backup": "public/assets/services/marketing-content.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "Built-in image_gen generation",
+      "prompt_file": "SERVICE-ART-PROMPTS.md"
+    }
+  ]
+}

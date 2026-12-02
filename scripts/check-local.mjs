@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+const origin='http://127.0.0.1:3216';
+const report={checks:[],limitations:['Browser host unavailable: no browser clicks, visual mobile checks or device autoplay tests.']};
+function pass(message){report.checks.push(message);console.log('PASS '+message);}
+const response=await fetch(origin);assert.equal(response.status,200);const html=await response.text();
+for(const id of ['home','about','services','portfolio','invitations','office','contact'])assert.ok(html.includes(`id="${id}"`),id);
+assert.ok(html.includes('Building Digital Solutions for'));assert.ok(html.includes('Modern Businesses'));pass('Production server starts and renders all seven navigation sections');
+for(const label of ['Website Development','Custom Software Development','POS Systems','ERP &amp; Business Management','Mobile App Development','AI Tools, Assistants &amp; Agents','Game Development','Digital Invitations &amp; QR Websites','Promotional Videos &amp; Marketing'])assert.ok(html.includes(label),label);pass('All nine service controls render');
+assert.ok(html.includes('aria-pressed="true"'));assert.ok(html.includes('aria-expanded="true"'));assert.ok(html.includes('Skip to content'));pass('Server output includes labeled controls, navigation landmarks and skip link (not a browser accessibility audit)');
+for(const pattern of html.matchAll(/pattern="([^"]+)"/g))new RegExp(pattern[1],'v');pass('Native form patterns compile under modern browser Unicode-set rules');
+const sources=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(x=>x[1].replaceAll('&amp;','&')).filter(x=>x.startsWith('/assets/')||x.startsWith('/_next/static/'));
+for(const path of new Set(sources)){const asset=await fetch(origin+path);assert.equal(asset.status,200,path);}pass('All rendered local asset and bundle URLs return 200');
+const original=fs.readFileSync('public/assets/brand/volcan-logo.png');const served=Buffer.from(await(await fetch(origin+'/assets/brand/volcan-logo.png')).arrayBuffer());assert.equal(createHash('sha256').update(served).digest('hex'),createHash('sha256').update(original).digest('hex'));pass('Served logo bytes match the unchanged original');
+const video=await fetch(origin+'/assets/office/office-video.mp4',{headers:{Range:'bytes=0-199'}});assert.equal(video.status,206);assert.equal((await video.arrayBuffer()).byteLength,200);pass('Optimized office video supports byte-range delivery');
+assert.ok(!html.includes('<iframe'));assert.ok(html.includes('The exact office pin is awaiting confirmation.'));pass('Missing map configuration does not create a fake office pin');
+const payload={name:'Local QA',email:'qa@example.com',phone:'',service:'Website Development',description:'This is a local validation test only, not a real inquiry.',website:''};
+const post=(body,headers={})=>fetch(origin+'/api/inquiry',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+const notConfigured=await post(payload);assert.equal(notConfigured.status,503);assert.ok((await notConfigured.json()).error);pass('Unconfigured inquiry delivery returns a clear failure, never success');
+const invalid=await post({...payload,email:'invalid'});assert.equal(invalid.status,400);const spam=await post({...payload,website:'spam'});assert.equal(spam.status,400);const cross=await post(payload,{Origin:'https://different.example'});assert.equal(cross.status,403);pass('Live endpoint rejects invalid email, honeypot spam and cross-origin submission');
+const robots=await(await fetch(origin+'/robots.txt')).text();assert.ok(robots.includes('Disallow: /'));const sitemap=await(await fetch(origin+'/sitemap.xml')).text();assert.ok(!sitemap.includes('localhost'));pass('Local-only delivery has no invented canonical sitemap domain and is not indexable');
+fs.mkdirSync('.runtime',{recursive:true});fs.writeFileSync('.runtime/verification.json',JSON.stringify(report,null,2));
